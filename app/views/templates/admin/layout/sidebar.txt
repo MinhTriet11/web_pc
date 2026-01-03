@@ -1,0 +1,390 @@
+<?php
+// $userId=isLogin()['user_id'];
+// $userDetail = getUserInfo($userId);
+
+?>
+<!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="<?php // echo _WEB_HOST_ROOT_ADMIN ?>" class="brand-link">
+      
+      <span class="brand-text font-weight-light text-uppercase">Radix Admin</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user panel (optional) -->
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+          <img src="<?php echo _WEB_ROOT; ?>/app/views/templates/admin/assets/img/11092016.jpg" class="img-circle elevation-2" alt="User Image">
+        </div>
+        <div class="info">
+          <a href="<?php // echo _WEB_HOST_ROOT_ADMIN.'?module=users&action=profile' ?>" class="d-block"><?php //echo $userDetail['fullname'] ?></a>
+        </div>
+      </div>
+
+      <!-- SidebarSearch Form -->
+      <!-- <div class="form-inline">
+        <div class="input-group" data-widget="sidebar-search">
+          <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+          <div class="input-group-append">
+            <button class="btn btn-sidebar">
+              <i class="fas fa-search fa-fw"></i>
+            </button>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          
+        <!-- Trang tong quan-begin -->
+          <li class="nav-item">
+            <a href="<?php // echo _WEB_HOST_ROOT_ADMIN ?>" class="nav-link <?php // echo activeMenuSidebar('') || !isset(getBody()['module'])?'active':false; ?> ">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>
+                Tổng quan
+              </p>
+            </a>
+          </li>
+        <!-- Trang tong quan-end -->
+
+        <?php
+        //if (checkCurrentPermission('lists', 'services')):
+        ?>
+        <!-- Trang quan ly dich vu-begin -->
+        <li class="nav-item has-treeview <?php // echo activeMenuSidebar('services')?'menu-open':false; ?> ">
+            <a href="#" class="nav-link <?php// echo activeMenuSidebar('services')?'active':false; ?>">
+              <i class="nav-icon fab fa-servicestack"></i>
+              <p>
+                Quản lý dịch vụ
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="<?php// echo _WEB_HOST_ROOT_ADMIN.'?module=services'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh sách</p>
+                </a>
+              </li>
+              <?php 
+             // if (checkCurrentPermission('add', 'services')):
+              ?>
+              <li class="nav-item">
+                <a href="<?php //echo _WEB_HOST_ROOT_ADMIN.'?module=services&action=add'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thêm mới</p>
+                </a>
+              </li>
+              <?php //endif; ?>
+            </ul>
+          </li>
+        <!-- Trang quan ly dich vu-end -->
+        <?php// endif; ?>
+
+        <!-- Trang quan ly page -begin -->
+        <li class="nav-item has-treeview <?php  echo activeMenuSidebar('pages')?'menu-open':false; ?> ">
+            <a href="#" class="nav-link <?php echo activeMenuSidebar('pages')?'active':false; ?>">
+              <i class="nav-icon fa fa-file"></i>
+              <p>
+                Quản lý trang
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=pages'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh sách</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=pages&action=add'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thêm mới</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        <!-- Trang quan ly page -end -->
+
+        <!-- Trang quan ly du an -begin -->
+        <li class="nav-item has-treeview <?php  echo activeMenuSidebar('portfolio') || activeMenuSidebar('portfolio_categories') ?'menu-open':false; ?> ">
+            <a href="#" class="nav-link <?php echo activeMenuSidebar('portfolio') || activeMenuSidebar('portfolio_categories') ?'active':false; ?>">
+              <i class="nav-icon fa fa-list"></i>
+              <p>
+                Quản lý dự án
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=portfolio'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh sách dự án </p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=portfolio&action=add'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thêm dự án mới</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=portfolio_categories'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh mục dự án</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        <!-- Trang quan ly du an -end -->
+
+        <!-- Trang quan ly blog -begin -->
+        <li class="nav-item has-treeview <?php  echo activeMenuSidebar('blog') || activeMenuSidebar('blog_categories') ?'menu-open':false; ?> ">
+            <a href="#" class="nav-link <?php echo activeMenuSidebar('blog') || activeMenuSidebar('blog_categories') ?'active':false; ?>">
+              <i class="nav-icon fa fa-address-card"></i>
+              <p>
+                Quản lý Blog
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=blog'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh sách Blog </p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=blog&action=add'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thêm Blog mới</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=blog_categories'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh mục Blog</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        <!-- Trang quan ly blog -end -->
+
+        <!-- Trang nhom nguoi dung-begin -->
+          <li class="nav-item has-treeview <?php  echo activeMenuSidebar('groups')?'menu-open':false; ?> ">
+            <a href="#" class="nav-link <?php echo activeMenuSidebar('groups')?'active':false; ?>">
+              <i class="nav-icon fas fa-copy "></i>
+              <p>
+                Nhóm người dùng
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=groups'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh sách</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=groups&action=add'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thêm mới</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        <!-- Trang nhom nguoi dung-end -->
+
+        <!-- Trang quan ly nguoi dung-begin -->
+          <li class="nav-item has-treeview <?php  echo activeMenuSidebar('users')?'menu-open':false; ?> ">
+            <a href="#" class="nav-link <?php echo activeMenuSidebar('users')?'active':false; ?>">
+              <i class="nav-icon fas fa-users "></i>
+              <p>
+                Quản lý người dùng
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=users'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh sách</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=users&action=add'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thêm mới</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        <!-- Trang quan ly nguoi dung-end -->
+         
+        <!-- Trang quan ly lien he-begin -->
+        <li class="nav-item has-treeview <?php  echo activeMenuSidebar('contacts') || activeMenuSidebar('contact_type')?'menu-open':false; ?> ">
+            <a href="#" class="nav-link <?php echo activeMenuSidebar('contacts') || activeMenuSidebar('contact_type') ?'active':false; ?>">
+              <i class="nav-icon fa fa-address-book"></i>
+              <p>
+                Quản lý liên hệ 
+                  <?php 
+                  $count = getCountContacts();
+                  if ($count>0){
+                    echo '<span class="badge badge-danger">'.$count.'</span>';
+                  }
+                  ?>
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=contacts'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Danh sách 
+                    <?php 
+                    $count = getCountContacts();
+                    if ($count>0){
+                      echo '<span class="badge badge-danger">'.$count.'</span>';
+                    }
+                   ?></p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=contact_type'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Quản lý phòng ban</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        <!-- Trang quan ly lien he-end -->
+
+        <!-- Trang quan ly binh luan-begin -->
+        <li class="nav-item">
+            <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=comments'; ?>" class="nav-link <?php echo activeMenuSidebar('comments')?'active':false; ?> ">
+              <i class="nav-icon fa fa-comment"></i>
+              <p>
+                Quản lý bình luận 
+                  <?php 
+                  $count = getCommentCount();
+                  if ($count>0){
+                    echo '<span class="badge badge-danger">'.$count.'</span>';
+                  }
+                  ?>
+              </p>
+            </a>
+        </li>
+        <!-- Trang quan ly binh luan-end -->
+
+        <!-- Trang quan ly subscribe-begin -->
+        <li class="nav-item">
+            <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=subscribe'; ?>" class="nav-link <?php echo activeMenuSidebar('subscribe')?'active':false; ?> ">
+              <i class="nav-icon fa fa-newspaper-o"></i>
+              <p>
+                Đăng ký nhận tin
+                  <?php 
+                  $count = getCommentCount();
+                  if ($count>0){
+                    echo '<span class="badge badge-danger">'.$count.'</span>';
+                  }
+                  ?>
+              </p>
+            </a>
+        </li>
+        <!-- Trang quan ly subscribe-end -->
+
+        <!-- Cau hinh website-begin -->
+        <li class="nav-item has-treeview <?php  echo activeMenuSidebar('options')?'menu-open':false; ?> ">
+            <a href="#" class="nav-link <?php echo activeMenuSidebar('options')?'active':false; ?>">
+              <i class="nav-icon fa fa-cog"></i>
+              <p>
+                Thiết lập
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=general'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập chung</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=header'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập Header</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=footer'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập Footer</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=home'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập trang chủ</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=about'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập trang giới thiệu</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=team'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập Teams</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=services'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập dịch vụ</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=portfolio'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập dự án</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=blog'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập blog</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=contact'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập liên hệ</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?php echo _WEB_HOST_ROOT_ADMIN.'?module=options&action=menu'; ?>" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Thiết lập menu</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        <!-- Cau hinh website-end -->
+
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>
+
+  <div class="content-wrapper">
